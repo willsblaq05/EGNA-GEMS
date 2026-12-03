@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Bridal pearl jewellery set">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdfbf7"/>
+      <stop offset="1" stop-color="#f2ece1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.62">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pearl" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#efe6d4"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <ellipse cx="400" cy="880" rx="250" ry="26" fill="#e6d9be" opacity="0.5"/>
+  <g fill="none" stroke="#b8944e" stroke-linecap="round">
+    <path d="M285 275 Q400 720 515 275" stroke-width="7"/>
+    <circle cx="400" cy="540" r="36" fill="url(#pearl)" stroke-width="7"/>
+    <path d="M300 700 V745" stroke-width="5"/>
+    <path d="M500 700 V745" stroke-width="5"/>
+    <circle cx="300" cy="795" r="48" fill="url(#pearl)" stroke-width="6"/>
+    <circle cx="500" cy="795" r="48" fill="url(#pearl)" stroke-width="6"/>
+    <circle cx="400" cy="790" r="52" stroke-width="9"/>
+    <circle cx="400" cy="762" r="9" fill="#c9a96a" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Fine jewellery arranged on linen">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdfbf7"/>
+      <stop offset="1" stop-color="#f1eadd"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#f6f1e7"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <!-- linen weave -->
+  <g stroke="#e9e0cf" stroke-width="2" opacity="0.8">
+    <path d="M0 250 H1600"/><path d="M0 500 H1600"/><path d="M0 750 H1600"/>
+    <path d="M400 0 V1000"/><path d="M800 0 V1000"/><path d="M1200 0 V1000"/>
+  </g>
+
+  <!-- smooth beige stone -->
+  <ellipse cx="1320" cy="770" rx="170" ry="95" fill="#e3d8c4"/>
+  <ellipse cx="1320" cy="745" rx="170" ry="95" fill="#ece3d2"/>
+
+  <g fill="none" stroke="#b8944e" stroke-linecap="round">
+    <!-- chain -->
+    <path d="M300 330 Q520 760 760 330" stroke-width="7"/>
+    <circle cx="530" cy="600" r="34" stroke-width="8"/>
+    <!-- two thin rings -->
+    <circle cx="960" cy="420" r="86" stroke-width="11"/>
+    <circle cx="1075" cy="480" r="86" stroke-width="6"/>
+    <!-- hoop earrings -->
+    <circle cx="420" cy="820" r="78" stroke-width="9"/>
+    <circle cx="590" cy="845" r="78" stroke-width="9"/>
+    <!-- bangle -->
+    <ellipse cx="1080" cy="800" rx="185" ry="108" stroke-width="20"/>
+  </g>
+</svg>

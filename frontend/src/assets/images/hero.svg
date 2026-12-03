@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Gold necklace on silk">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#faf7f0"/>
+      <stop offset="1" stop-color="#f0e9dc"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f1e6"/>
+      <stop offset="1" stop-color="#e9dfcd"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <!-- folded silk, right side only — left stays clear for headline text -->
+  <path d="M980 640 Q1240 520 1560 660 L1560 1000 L980 1000 Z" fill="url(#silk)"/>
+  <path d="M1040 720 Q1300 640 1560 760" fill="none" stroke="#ded2ba" stroke-width="3"/>
+  <path d="M1000 830 Q1280 760 1560 870" fill="none" stroke="#ded2ba" stroke-width="3"/>
+
+  <ellipse cx="1280" cy="880" rx="230" ry="30" fill="#e6d9be" opacity="0.5"/>
+
+  <g fill="none" stroke="#b8944e" stroke-linecap="round">
+    <path d="M1080 300 Q1280 880 1490 300" stroke-width="9"/>
+    <path d="M1280 660 V712" stroke-width="7"/>
+    <path d="M1280 712 L1330 772 L1280 838 L1230 772 Z" stroke-width="9"/>
+    <path d="M1230 772 H1330" stroke-width="5" opacity="0.7"/>
+  </g>
+</svg>

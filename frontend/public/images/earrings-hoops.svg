@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Gold hoop earrings">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdfbf7"/>
+      <stop offset="1" stop-color="#f2ece1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <ellipse cx="400" cy="745" rx="210" ry="26" fill="#e6d9be" opacity="0.55"/>
+  <g fill="none" stroke="#b8944e" stroke-linecap="round">
+    <path d="M292 430 q18 -44 36 0" stroke-width="7"/>
+    <path d="M472 430 q18 -44 36 0" stroke-width="7"/>
+    <circle cx="310" cy="565" r="115" stroke-width="11"/>
+    <circle cx="490" cy="565" r="115" stroke-width="11"/>
+  </g>
+</svg>

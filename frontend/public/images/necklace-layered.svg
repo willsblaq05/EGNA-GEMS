@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Layered gold necklace set">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdfbf7"/>
+      <stop offset="1" stop-color="#f2ece1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <ellipse cx="400" cy="700" rx="175" ry="24" fill="#e6d9be" opacity="0.55"/>
+  <g fill="none" stroke="#b8944e" stroke-linecap="round">
+    <path d="M325 300 Q400 700 475 300" stroke-width="5" opacity="0.7"/>
+    <path d="M265 330 Q400 830 535 330" stroke-width="8"/>
+    <rect x="368" y="578" width="64" height="15" rx="7.5" fill="#b8944e" stroke="none"/>
+    <path d="M400 555 V578" stroke-width="5"/>
+  </g>
+</svg>

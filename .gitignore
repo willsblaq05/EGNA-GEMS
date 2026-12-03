@@ -1,0 +1,43 @@
+# --- Dependencies ---
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- Environment variables (never commit secrets) ---
+.env
+.env.*
+!.env.example
+
+# --- Build outputs ---
+dist/
+build/
+out/
+.vite/
+*.tsbuildinfo
+
+# --- Python tooling ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Logs ---
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# --- Editors / OS ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Uploads (local image storage, Phase 4) ---
+backend/app/uploads/

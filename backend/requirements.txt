@@ -1,7 +1,7 @@
 # EGNA GEMS backend — pinned dependencies
 # Pinned with == so every machine (and Render) installs the exact same versions.
 
-fastapi==0.165.0          # Web framework: routing, validation, /docs
+fastapi==0.115.14      # Web framework: routing, validation, /docs
 uvicorn[standard]==0.55.0  # ASGI server that runs the FastAPI app
 pydantic==2.14.4           # Data validation + settings (FastAPI's core dependency)
 

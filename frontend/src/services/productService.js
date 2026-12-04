@@ -1,182 +1,112 @@
-import { PRODUCTS } from '../data/mockProducts.js'
-import { CATEGORIES, CATEGORY_BY_SLUG } from '../data/categories.js'
+import { ApiError, apiRequest } from './api/client'
+import { CATEGORY_ARTWORK, DEFAULT_CATEGORY_ARTWORK } from '../config/categoryArtwork'
 
-/**
- * ── The data access layer ────────────────────────────────────────
- *
- * NOTHING outside this file may import from data/mockProducts.js or
- * data/categories.js. Components call these functions instead.
- *
- * Why it matters for Phase 7: swapping mock data for FastAPI means
- * editing only the bodies below — turning `return PRODUCTS` into
- * `const res = await fetch('/api/products'); return res.json()`.
- * Every page, card and filter keeps working untouched.
- *
- * ── Why every function is async ──────────────────────────────────
- * A real API is asynchronous. If the mock layer were synchronous,
- * adding `await` later would change every call site and force loading
- * states to be bolted on afterwards. Making them async *now* means
- * the UI is already written for a network — the swap is invisible.
- *
- * All functions return fresh arrays/objects so callers cannot
- * accidentally mutate the source data.
- */
-
-/** Newest first — ISO date strings compare correctly as strings. */
-function byNewest(a, b) {
-  return b.createdAt.localeCompare(a.createdAt)
+const PUBLIC_REQUEST = { credentials: 'omit' }
+const API_SORT = {
+  newest: 'newest',
+  'price-asc': 'price_asc',
+  'price-desc': 'price_desc',
+  name_asc: 'name_asc',
 }
 
-function byPriceAscending(a, b) {
-  return a.price - b.price
-}
-
-function byPriceDescending(a, b) {
-  return b.price - a.price
-}
-
-const SORTERS = {
-  newest: byNewest,
-  'price-asc': byPriceAscending,
-  'price-desc': byPriceDescending,
-}
-
-/**
- * Display label for a category slug, with a safe fallback.
- * (Also used by searchProducts for the search haystack.)
- */
-function categoryLabel(slug) {
-  return CATEGORY_BY_SLUG[slug]?.label ?? slug
-}
-
-/**
- * The ONE synchronous function in this layer.
- *
- * Components need a category label while rendering, and awaiting a
- * label would mean a loading state for a value already in memory.
- * It stays here — not in the component — so the "only this file reads
- * data/" rule still holds. If categories ever move behind the API,
- * this function reads from a cached map instead and callers are
- * unaffected.
- *
- * @param {string} slug
- * @returns {string}
- */
-export function getCategoryLabel(slug) {
-  return categoryLabel(slug)
-}
-
-/* ------------------------------------------------------------------
-   Products
-   ------------------------------------------------------------------ */
-
-/** Every product, newest first. */
-export async function getProducts() {
-  return [...PRODUCTS].sort(byNewest)
-}
-
-/** Single product by URL slug, or `undefined` if it does not exist. */
-export async function getProductBySlug(slug) {
-  return PRODUCTS.find((product) => product.slug === slug)
-}
-
-/** Homepage "Featured products" rail. */
-export async function getFeaturedProducts(limit = 4) {
-  return PRODUCTS.filter((product) => product.featured)
-    .sort(byNewest)
-    .slice(0, limit)
-}
-
-/** Products from the same category, excluding the current one. */
-export async function getRelatedProducts(product, limit = 4) {
-  return PRODUCTS.filter(
-    (candidate) =>
-      candidate.category === product.category && candidate.id !== product.id,
+function mapProduct(product) {
+  const images = [...(product.images || [])].sort(
+    (left, right) => left.display_order - right.display_order,
   )
-    .sort(byNewest)
-    .slice(0, limit)
+  const categorySlug = product.category?.slug || ''
+
+  return {
+    id: product.id,
+    name: product.name,
+    slug: product.slug,
+    description: product.description,
+    price: Number(product.price),
+    category: categorySlug,
+    categoryName: product.category?.name || categorySlug,
+    images: images.map((image) => image.secure_url),
+    thumbnailUrl: images[0]?.thumbnail_url || images[0]?.secure_url || '',
+    featured: product.is_featured,
+    available: product.is_available,
+    createdAt: product.created_at?.slice(0, 10) || '',
+    updatedAt: product.updated_at,
+  }
 }
 
-/**
- * The shop's one query: search + category filter + sort, in a single pass.
- *
- * Async because it is the API-shaped entry point — Phase 7 turns its
- * body into `fetch('/api/products?...')` without touching callers.
- *
- * @param {object} [options]
- * @param {string} [options.query='']     free-text search
- * @param {string} [options.category='all'] category slug, or 'all'
- * @param {string} [options.sort='newest']  'newest' | 'price-asc' | 'price-desc'
- * @returns {Promise<Array>} filtered and ordered products
- */
-export async function searchProducts(options = {}) {
-  return filterAndSortProducts(PRODUCTS, options)
+function mapCategory(category) {
+  return {
+    id: category.id,
+    slug: category.slug,
+    label: category.name,
+    blurb: category.description || '',
+    image: category.image_url || CATEGORY_ARTWORK[category.slug] || DEFAULT_CATEGORY_ARTWORK,
+    position: category.position,
+  }
 }
 
-/**
- * The SAME logic, but pure and synchronous.
- *
- * ── Why both exist ───────────────────────────────────────────────
- * The shop filters on every keystroke. Sending that through an async
- * function would mean a useEffect + state round-trip per character
- * for work that takes microseconds in memory. So the shop fetches
- * once with getProducts() and re-derives the visible list with this
- * function inside a useMemo.
- *
- * Both paths share one implementation, so search behaviour cannot
- * drift between the two — and if filtering ever moves server-side,
- * only the call site changes.
- *
- * @param {object[]} products
- * @param {object} [options] same shape as searchProducts
- * @returns {Array} a new array; the input is never mutated
- */
-export function filterAndSortProducts(
-  products,
-  { query = '', category = 'all', sort = 'newest' } = {},
-) {
-  const term = query.trim().toLowerCase()
-
-  const filtered = products.filter((product) => {
-    const inCategory = category === 'all' || product.category === category
-    if (!inCategory) return false
-    if (!term) return true
-
-    // Search name, description and category label together, so
-    // typing "earrings" finds them even if the word isn't in a
-    // product's own description.
-    const haystack = [
-      product.name,
-      product.description,
-      categoryLabel(product.category),
-    ]
-      .join(' ')
-      .toLowerCase()
-
-    return haystack.includes(term)
-  })
-
-  const sorter = SORTERS[sort] ?? byNewest
-  return [...filtered].sort(sorter)
+function listPath({ query = '', category = 'all', sort = 'newest', limit = 20, offset = 0, available, featured }) {
+  const params = new URLSearchParams()
+  if (query.trim()) params.set('search', query.trim())
+  if (category && category !== 'all') params.set('category', category)
+  if (available !== undefined) params.set('available', String(available))
+  if (featured !== undefined) params.set('featured', String(featured))
+  params.set('sort', API_SORT[sort] || 'newest')
+  params.set('limit', String(Math.min(100, Math.max(1, limit))))
+  params.set('offset', String(Math.max(0, offset)))
+  return `/products?${params.toString()}`
 }
 
-/* ------------------------------------------------------------------
-   Categories
-   ------------------------------------------------------------------ */
+/** Server-side search/filter/sort with explicit pagination metadata. */
+export async function searchProducts(options = {}, requestOptions = {}) {
+  const result = await apiRequest(listPath(options), { ...PUBLIC_REQUEST, ...requestOptions })
+  return {
+    ...result,
+    items: result.items.map(mapProduct),
+  }
+}
 
-/**
- * Categories with a live product count, so the filter rail can show
- * "Rings (2)" and a zero-count category can be styled honestly.
- */
+/** Single product by slug, or null when the API reports a not-found response. */
+export async function getProductBySlug(slug) {
+  try {
+    const product = await apiRequest(`/products/${encodeURIComponent(slug)}`, PUBLIC_REQUEST)
+    return mapProduct(product)
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null
+    throw error
+  }
+}
+
+export async function getFeaturedProducts(limit = 4) {
+  const result = await apiRequest(
+    listPath({ featured: true, sort: 'newest', limit, offset: 0 }),
+    PUBLIC_REQUEST,
+  )
+  return result.items.map(mapProduct)
+}
+
+export async function getRelatedProducts(product, limit = 4) {
+  const result = await apiRequest(
+    listPath({ category: product.category, sort: 'newest', limit: Math.min(limit + 1, 100), offset: 0 }),
+    PUBLIC_REQUEST,
+  )
+  return result.items.map(mapProduct).filter((candidate) => candidate.id !== product.id).slice(0, limit)
+}
+
 export async function getCategories() {
-  return CATEGORIES.map((category) => ({
-    ...category,
-    count: PRODUCTS.filter((product) => product.category === category.slug)
-      .length,
-  }))
+  const categories = await apiRequest('/categories', PUBLIC_REQUEST)
+  return categories.map(mapCategory)
 }
 
-/** Single category by slug, or `undefined`. */
 export async function getCategoryBySlug(slug) {
-  return CATEGORY_BY_SLUG[slug]
+  try {
+    const category = await apiRequest(`/categories/${encodeURIComponent(slug)}`, PUBLIC_REQUEST)
+    return mapCategory(category)
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null
+    throw error
+  }
+}
+
+/** Safe label fallback for older call sites while data loads. */
+export function getCategoryLabel(slug, label) {
+  return label || slug
 }

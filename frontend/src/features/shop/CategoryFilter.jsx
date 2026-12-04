@@ -8,9 +8,9 @@
  * three messy rows, so the row scrolls horizontally instead.
  *
  * ── Why aria-pressed ─────────────────────────────────────────────
- * These are toggle buttons, not navigation links: clicking one
- * filters the current page rather than going somewhere. `aria-pressed`
- * tells a screen reader which filter is active.
+ * These are toggle buttons, not links: selecting one updates the
+ * category query and asks the API for that catalogue page.
+ * `aria-pressed` tells a screen reader which filter is active.
  *
  * @param {{slug: string, label: string, count: number}[]} categories
  * @param {string} value       active slug, or 'all'

@@ -8,21 +8,17 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  * once here keeps pages declarative instead of carrying
  * fetch / try / catch / setState boilerplate.
  *
- * Phase 7: nothing in the UI changes — only the service bodies do.
- *
- * @param {() => Promise<any>} asyncFn  e.g. () => searchProducts({...})
+ * @param {() => Promise<any>} asyncFn  e.g. () => getCategories()
  * @returns {{ data: any, loading: boolean, error: Error|null, reload: () => void }}
  *
  * Usage:
- *   const { data, loading, error, reload } = useAsync(() => getProducts())
+ *   const { data, loading, error, reload } = useAsync(() => getCategories())
  *
  * ── Why there is no `deps` parameter ──────────────────────────────
- * Filtering, searching and sorting all run client-side over the array
- * we already hold, so changing a filter does not need a refetch — it
- * needs a useMemo (see Task 7). Adding `deps` would invite callers to
- * refetch on every keystroke, which is both slower and harder to
- * reason about. `reload()` covers the case that genuinely needs a
- * re-fetch: retrying after an error.
+ * This hook is for a single async load whose inputs do not change
+ * during the component's lifetime. Query-driven pages should own an
+ * effect keyed by their search parameters and cancel stale requests.
+ * `reload()` covers retrying after an error.
  */
 export default function useAsync(asyncFn) {
   const [version, setVersion] = useState(0)
@@ -30,7 +26,7 @@ export default function useAsync(asyncFn) {
 
   /**
    * Hold the latest function in a ref so inline arrows
-   * (`useAsync(() => getProducts())`) do not re-trigger the effect —
+   * (`useAsync(() => getCategories())`) do not re-trigger the effect —
    * an inline function is a new object on every render.
    *
    * This effect is declared BEFORE the fetch effect, so it runs first

@@ -12,8 +12,7 @@ import { Gem, Leaf, BadgeCheck, Droplets, Sparkles, ShieldCheck } from 'lucide-r
  *
  * Icons are Lucide components (not strings) so nothing has to map a
  * name back to a component at render time. This file is imported only
- * by components, so unlike mockProducts.js it never needs to run in
- * plain Node.
+ * by components, so it is presentation content rather than API data.
  */
 
 /** The three values, shown as cards on the homepage and as a list on About. */

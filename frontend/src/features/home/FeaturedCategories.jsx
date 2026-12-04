@@ -11,7 +11,7 @@ import LoadingState from '../../components/common/LoadingState'
  * Each tile links to `/shop?category=<slug>` rather than a separate
  * category page. Two reasons: the catalogue stays in one place, and
  * the URL carries the filter — so a category link is shareable,
- * bookmarkable and survives a refresh. (Task 7 reads that parameter.)
+ * bookmarkable and survives a refresh. The shop reads that parameter.
  */
 export default function FeaturedCategories() {
   const { data: categories, loading, error } = useAsync(() => getCategories())
@@ -33,7 +33,13 @@ export default function FeaturedCategories() {
           </p>
         )}
 
-        {categories && (
+        {!loading && !error && categories?.length === 0 && (
+          <p className="mt-10 text-center font-sans text-sm text-charcoal-400">
+            Categories will appear here as soon as the collection is ready.
+          </p>
+        )}
+
+        {categories?.length > 0 && (
           <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6">
             {categories.map((category) => (
               <li key={category.slug}>
@@ -59,9 +65,11 @@ export default function FeaturedCategories() {
                     {category.label}
                   </span>
 
-                  <span className="font-sans text-[0.625rem] uppercase tracking-[0.16em] text-charcoal-400">
-                    {category.count} {category.count === 1 ? 'piece' : 'pieces'}
-                  </span>
+                  {category.blurb && (
+                    <span className="line-clamp-2 font-sans text-xs leading-5 text-charcoal-400">
+                      {category.blurb}
+                    </span>
+                  )}
                 </Link>
               </li>
             ))}

@@ -14,9 +14,8 @@ import ErrorState from '../common/ErrorState'
  *
  * ── Why fetching stays in the page ───────────────────────────────
  * This component is purely presentational: it receives already-fetched
- * state. The shop filters client-side over one fetch, while the
- * homepage fetches a fixed list — two different data strategies that
- * would be awkward to force into a single hook-driven wrapper.
+ * state. The shop requests a filtered backend page, while the homepage
+ * requests a small fixed list; both share these visual states.
  *
  * @param {object[]} [products]  resolved data (null while loading)
  * @param {boolean} loading

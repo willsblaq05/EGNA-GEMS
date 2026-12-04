@@ -16,8 +16,8 @@ import { formatPrice } from '../../utils/format.js'
  * @param {{ product: object }} props
  */
 export default function ProductCard({ product }) {
-  const { slug, name, price, images, category, available } = product
-  const cover = images?.[0]
+  const { slug, name, price, images, category, categoryName, available } = product
+  const cover = product.thumbnailUrl || images?.[0]
 
   return (
     <article className="group flex flex-col">
@@ -59,7 +59,7 @@ export default function ProductCard({ product }) {
         {/* --- Text --- */}
         <div className="mt-4 flex flex-col gap-1.5">
           <p className="font-sans text-[0.625rem] font-medium uppercase tracking-[0.24em] text-gold-600">
-            {getCategoryLabel(category)}
+            {getCategoryLabel(category, categoryName)}
           </p>
 
           <h3 className="text-lg leading-snug transition-colors group-hover:text-gold-600">

@@ -18,7 +18,7 @@ import { buildOrderMessage } from '../../utils/whatsapp.js'
  * @param {object} product
  */
 export default function ProductInfo({ product }) {
-  const { name, price, description, category, available, createdAt } = product
+  const { name, price, description, category, categoryName, available, createdAt } = product
 
   const orderMessage = buildOrderMessage(product, {
     // Absolute origin so the link inside the message works even when
@@ -42,7 +42,7 @@ export default function ProductInfo({ product }) {
               to={`/shop?category=${category}`}
               className="transition-colors hover:text-gold-600"
             >
-              {getCategoryLabel(category)}
+              {getCategoryLabel(category, categoryName)}
             </Link>
           </li>
           <li aria-hidden="true">/</li>
@@ -55,7 +55,7 @@ export default function ProductInfo({ product }) {
       {/* --- Identity --- */}
       <div className="flex flex-col gap-3">
         <p className="font-sans text-[0.6875rem] font-medium uppercase tracking-[0.3em] text-gold-600">
-          {getCategoryLabel(category)}
+          {getCategoryLabel(category, categoryName)}
         </p>
 
         <h1 className="text-3xl leading-[1.12] sm:text-4xl">{name}</h1>
@@ -101,7 +101,7 @@ export default function ProductInfo({ product }) {
             Category
           </dt>
           <dd className="mt-1 text-charcoal-900">
-            {getCategoryLabel(category)}
+            {getCategoryLabel(category, categoryName)}
           </dd>
         </div>
         <div>

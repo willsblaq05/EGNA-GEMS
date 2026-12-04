@@ -33,9 +33,10 @@ export default function SearchBar({
       <input
         id={id}
         type="search"
+        maxLength={100}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="Search pieces…"
+        placeholder="Search product names…"
         autoComplete="off"
         className="w-full rounded-full border border-charcoal-900/15 bg-cream-50 py-3 pl-11 pr-11 font-sans text-sm text-charcoal-900 transition-colors placeholder:text-charcoal-400 focus:border-gold-500 focus:outline-none"
       />

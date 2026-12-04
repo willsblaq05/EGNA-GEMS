@@ -35,7 +35,7 @@ export function normalisePhone(phone) {
  * @returns {string|null} null when no number is configured, so callers
  *   can disable the control instead of shipping a dead link.
  *
- * @example buildWhatsAppUrl('Hello') → 'https://wa.me/2348000000000?text=Hello'
+ * @example buildWhatsAppUrl('Hello') → 'https://wa.me/2349019151974?text=Hello'
  */
 export function buildWhatsAppUrl(message = '', phone = SITE.whatsapp.e164) {
   const digits = normalisePhone(phone)

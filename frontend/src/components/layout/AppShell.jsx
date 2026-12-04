@@ -19,7 +19,7 @@ import Footer from './Footer'
  */
 export default function AppShell() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
       <ScrollRestoration />
 
       {/* First tab stop: lets keyboard users skip the header entirely. */}

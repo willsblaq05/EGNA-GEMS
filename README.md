@@ -7,10 +7,11 @@ An accessories and jewellery storefront foundation with WhatsApp ordering and an
 **Frontend:** React, Vite, JavaScript, Tailwind CSS
 **Backend:** Python, FastAPI, SQLModel, PostgreSQL, Alembic
 
-**Planned services (later phases):**
-- Vercel — frontend deployment
-- Render — backend deployment
+**Initial free hosting plan:**
+- Cloudflare Pages — static frontend and same-origin API proxy
+- Render — FastAPI API
 - Neon — managed PostgreSQL
+- Cloudinary — product images
 
 ## Project Structure
 

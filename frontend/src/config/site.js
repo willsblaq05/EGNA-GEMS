@@ -20,13 +20,11 @@ export const SITE = {
    * `e164` is the international format without "+" or spaces —
    * it is what wa.me requires: https://wa.me/<e164>
    *
-   * TODO: replace with the real business number.
-   *   Nigeria example: 2348012345678  (drops the leading 0 of 0801...)
-   *   US example:      15551234567
+   * `e164` drops the local leading zero and adds Nigeria's 234 country code.
    */
   whatsapp: {
-    e164: '2348000000000',
-    display: '+234 800 000 0000',
+    e164: '2349019151974',
+    display: '090 1915 1974',
   },
 
   /** TODO: replace with the real address. */

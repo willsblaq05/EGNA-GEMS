@@ -96,13 +96,13 @@ check(
 )
 check(
   'default URL reads config, no hardcoded number',
-  buildWhatsAppUrl() === 'https://wa.me/2348000000000',
+  buildWhatsAppUrl() === 'https://wa.me/2349019151974',
   buildWhatsAppUrl(),
 )
 check(
   'plain message encoded',
   buildWhatsAppUrl('Hello world') ===
-    'https://wa.me/2348000000000?text=Hello%20world',
+    'https://wa.me/2349019151974?text=Hello%20world',
   buildWhatsAppUrl('Hello world'),
 )
 check('newlines become %0A', buildWhatsAppUrl('a\nb').includes('a%0Ab'))

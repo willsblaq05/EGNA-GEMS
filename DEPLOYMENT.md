@@ -41,7 +41,7 @@ change.
 6. Set the Vercel environment variable `VITE_API_BASE_URL` to `/api/v1` for
    Production (and Preview if you use preview deployments), then redeploy so
    Vite embeds it in the frontend build. The Vercel API rewrite currently
-   targets `https://egna-gems-api.onrender.com`; update that destination in
+   targets `https://egna-gems.onrender.com`; update that destination in
    `frontend/vercel.json` if your Render service has a different hostname.
 7. After the Vercel site is deployed, set the Render API's `ALLOWED_ORIGINS`
    to the exact storefront origin, such as `https://your-project.vercel.app`,

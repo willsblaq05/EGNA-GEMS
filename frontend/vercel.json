@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://egna-gems-api.onrender.com/api/:path*"
+      "destination": "https://egna-gems.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",

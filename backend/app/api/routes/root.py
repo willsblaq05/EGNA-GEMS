@@ -27,6 +27,7 @@ def read_root(request: Request) -> RootResponse:
     # so create_app(test_settings) changes this response too.
     settings = request.app.state.settings
     return RootResponse(
-        message=f"Welcome to {settings.app_name}"
-        
+        message=f"Welcome to {settings.app_name}",
+        docs="/docs",
+        health="/api/v1/health",
     )

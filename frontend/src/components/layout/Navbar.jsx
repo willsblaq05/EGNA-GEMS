@@ -39,7 +39,7 @@ export default function Navbar() {
   const toggleMenu = useCallback(() => setOpen((value) => !value), [])
 
   return (
-    <header className="sticky top-0 z-30 border-b border-charcoal-900/10 bg-cream-100">
+    <header className="sticky top-0 z-30 border-b border-charcoal-900/10 bg-cream-100/90 backdrop-blur-md">
       <Container width="lg" className="flex h-16 items-center justify-between gap-6 sm:h-20">
         {/* --- Wordmark --- */}
         <Link

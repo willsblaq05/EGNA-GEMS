@@ -104,7 +104,12 @@ export default function Navbar() {
         links={NAV_LINKS}
         onClose={closeMenu}
       >
-        <Button to="/shop" fullWidth onClick={closeMenu}>
+        <Button
+          to="/shop"
+          fullWidth
+          onClick={closeMenu}
+          style={{ borderRadius: 0 }}
+        >
           Shop now
         </Button>
       </MobileMenu>

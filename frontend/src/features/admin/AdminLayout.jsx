@@ -143,7 +143,8 @@ export default function AdminLayout() {
             <aside
               id="admin-mobile-navigation"
               aria-label="Mobile administrator navigation"
-              className="relative z-10 flex h-full w-[min(18rem,85vw)] flex-col border-r border-charcoal-900/10 bg-[#faf7f0] px-4 py-7 shadow-lift"
+              className="absolute inset-y-0 left-0 z-10 flex w-[min(18rem,85vw)] flex-col border-r border-charcoal-900/10 px-4 py-7 shadow-lift"
+              style={{ backgroundColor: '#faf7f0', opacity: 1 }}
             >
               <SidebarContent onNavigate={() => setMobileOpen(false)} />
             </aside>

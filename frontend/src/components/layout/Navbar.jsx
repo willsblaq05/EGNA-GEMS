@@ -91,7 +91,7 @@ export default function Navbar() {
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls={MENU_ID}
-            className="rounded-full p-2 text-charcoal-900 transition-colors hover:bg-cream-200 md:hidden"
+            className="rounded-full bg-cream-50 p-2 text-charcoal-900 shadow-sm transition-colors hover:bg-cream-200 md:hidden"
           >
             <Menu className="h-6 w-6" aria-hidden="true" />
           </button>

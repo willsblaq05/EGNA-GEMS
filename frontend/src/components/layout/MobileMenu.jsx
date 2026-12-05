@@ -64,9 +64,10 @@ export default function MobileMenu({ open, id, links, onClose, children }) {
         id={id}
         className={cn(
           'fixed inset-y-0 right-0 z-50 flex w-[85vw] max-w-sm flex-col',
-          'bg-cream-50 shadow-lift transition-all duration-300 ease-out',
+          'shadow-lift transition-all duration-300 ease-out',
           visibility,
         )}
+        style={{ backgroundColor: '#fdfbf7' }}
       >
         <div className="flex items-center justify-between border-b border-charcoal-900/10 px-5 py-4">
           <span className="font-display text-lg tracking-[0.16em] text-charcoal-900">

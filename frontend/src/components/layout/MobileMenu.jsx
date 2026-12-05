@@ -108,7 +108,11 @@ export default function MobileMenu({ open, id, links, onClose, children }) {
           ))}
         </nav>
 
-        {children && <div className="mt-auto px-5 pb-8">{children}</div>}
+        {children && (
+          <div className="mt-auto border-t border-charcoal-900/10 px-5 pb-8 pt-5">
+            {children}
+          </div>
+        )}
       </aside>
     </div>
   )

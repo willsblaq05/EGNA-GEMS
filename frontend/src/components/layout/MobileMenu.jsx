@@ -83,7 +83,11 @@ export default function MobileMenu({ open, id, links, onClose, children }) {
           </button>
         </div>
 
-        <nav aria-label="Mobile" className="flex flex-col px-5 py-4">
+        <nav
+          aria-label="Mobile"
+          className="flex flex-col bg-[#fdfbf7] px-5 py-4"
+          style={{ backgroundColor: '#fdfbf7' }}
+        >
           {links.map((link) => (
             <NavLink
               key={link.to}
